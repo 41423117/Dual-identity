@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在帝國與故鄉之間：日治時期臺灣知識分子的雙層認同</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        /* 極簡暗黑配色與字體設定 */
+        :root {
+            --bg-main: #121212;
+            --bg-card: #1a1a1a;
+            --border-subtle: #2e2e2e;
+            --text-primary: #f5f5f5;
+            --text-secondary: #a3a3a3;
+            --accent-amber: #d4a373;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            overflow: hidden; /* 簡報全螢幕鎖定 */
+            user-select: none;
+        }
+
+        .font-serif-tc {
+            font-family: 'Noto Serif TC', serif;
+        }
+
+        /* 投影片切換基礎過渡（僅保持極簡淡入，無多餘花俏動畫） */
+        .slide {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.25s ease-in-out;
+        }
+
+        .slide.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        /* 自訂極簡滾動條（針對小螢幕內容溢出時的安全防護） */
+        .slide-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .slide-scroll::-webkit-scrollbar-track {
+            background: #121212;
+        }
+        .slide-scroll::-webkit-scrollbar-thumb {
+            background: #2e2e2e;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col justify-between antialiased selection:bg-[#d4a373] selection:text-[#121212]">
+
+    <!-- 頂部極簡狀態列 -->
+    <header class="w-full px-6 md:px-12 py-4 flex justify-between items-center border-b border-[#2e2e2e] text-xs tracking-widest text-[#a3a3a3] shrink-0">
+        <div class="truncate max-w-[70%]">
+            <span class="text-[#d4a373] mr-2">●</span>歷史專題簡報｜1920–1930年代臺灣史
+        </div>
+        <div class="flex items-center space-x-4">
+            <span class="hidden sm:inline">操作提示：使用鍵盤 ← / → 鍵或點擊下方按鈕切換</span>
+            <span id="slide-counter" class="font-mono text-[#f5f5f5] bg-[#1a1a1a] px-2.5 py-1 rounded border border-[#2e2e2e]">01 / 07</span>
+        </div>
+    </header>
+
+    <!-- 主投影片容器 -->
+    <main id="presentation-container" class="flex-1 w-full max-w-6xl mx-auto px-6 md:px-12 py-6 md:py-10 flex items-center justify-center overflow-hidden">
+
+        <!-- 投影片 1：封面頁 -->
+        <section class="slide active flex-col justify-center w-full h-full slide-scroll overflow-y-auto" data-slide="1">
+            <div class="border-l-2 border-[#d4a373] pl-6 md:pl-10 py-4">
+                <p class="text-xs md:text-sm tracking-[0.25em] text-[#d4a373] uppercase mb-4">
+                    HISTORICAL CASE STUDY · 1920s–1930s TAIWAN
+                </p>
+                <h1 class="font-serif-tc text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-[#f5f5f5] mb-6">
+                    在帝國與故鄉之間：<br class="hidden sm:inline">日治時期臺灣知識分子的雙層認同
+                </h1>
+                <p class="text-base sm:text-lg md:text-xl text-[#a3a3a3] font-light max-w-3xl leading-relaxed">
+                    1920年代非武裝政治運動與文化主體性的追尋
+                </p>
+            </div>
+            <div class="mt-12 md:mt-16 pt-6 border-t border-[#2e2e2e] flex flex-wrap justify-between items-center text-xs text-[#a3a3a3] gap-4">
+                <div>探討核心：殖民體制下的法理國民身分與本土族群意識</div>
+                <div>真實歷史事件與人物案例分析</div>
+            </div>
+        </section>
+
+        <!-- 投影片 2：歷史背景 -->
+        <section class="slide flex-col justify-center w-full h-full slide-scroll overflow-y-auto" data-slide="2">
+            <div class="mb-6 md:mb-8">
+                <span class="text-xs tracking-widest text-[#d4a373] uppercase">01 / HISTORICAL CONTEXT</span>
+                <h2 class="font-serif-tc text-2xl sm:text-3xl md:text-4xl font-bold mt-1">歷史背景：雙層認同的誕生</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- 卡片 1 -->
+                <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs font-mono text-[#d4a373] mb-2">1895 – 1910s</div>
+                        <h3 class="text-lg font-medium text-[#f5f5f5] mb-3">割臺與法制差別待遇</h3>
+                        <p class="text-sm text-[#a3a3a3] leading-relaxed">
+                            1895年《馬關條約》後臺灣成為日本殖民地。初期武裝抗日遭鎮壓後，總督府透過《六三法》賦予總督集行政、立法、司法於一身的專制權力，使臺灣人在法律上處於「二等公民」地位。
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-[#2e2e2e] text-xs text-[#a3a3a3]">
+                        關鍵制度：《六三法》與保甲制度
+                    </div>
+                </div>
+
+                <!-- 卡片 2 -->
+                <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs font-mono text-[#d4a373] mb-2">1910s – 1920s</div>
+                        <h3 class="text-lg font-medium text-[#f5f5f5] mb-3">新式教育與大正民主思潮</h3>
+                        <p class="text-sm text-[#a3a3a3] leading-relaxed">
+                            新一代臺灣青年接受公學校、醫學校或赴日本內地留學。他們一方面吸收了現代科學與法治觀念，另一方面受到日本「大正民主」自由主義與一戰後「民族自決」思潮的強烈啟發。
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-[#2e2e2e] text-xs text-[#a3a3a3]">
+                        思想來源：留日學生與世界思潮
+                    </div>
+                </div>
+
+                <!-- 卡片 3 -->
+                <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs font-mono text-[#d4a373] mb-2">IDENTITY TENSION</div>
+                        <h3 class="text-lg font-medium text-[#f5f5f5] mb-3">夾縫中的結構性矛盾</h3>
+                        <p class="text-sm text-[#a3a3a3] leading-relaxed">
+                            這群受過現代洗禮的知識分子，在戶籍與國籍上是「大日本帝國臣民」，卻在教育機會、官職升遷與政治權利上遭遇嚴重的殖民歧視，進而催生出複雜的「雙層認同」。
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-[#2e2e2e] text-xs text-[#a3a3a3]">
+                        結果：轉向非武裝政治與文化運動
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 投影片 3：核心概念 -->
+        <section class="slide flex-col justify-center w-full h-full slide-scroll overflow-y-auto" data-slide="3">
+            <div class="mb-6 md:mb-8">
+                <span class="text-xs tracking-widest text-[#d4a373] uppercase">02 / CORE CONCEPT</span>
+                <h2 class="font-serif-tc text-2xl sm:text-3xl md:text-4xl font-bold mt-1">核心概念：什麼是「雙層認同」？</h2>
+                <p class="text-sm text-[#a3a3a3] mt-2">1920年代臺灣知識分子內心並存且相互交織的兩重身分意識</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- 左欄：制度與現代性 -->
+                <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-6 md:p-8">
+                    <div class="flex items-center justify-between mb-4 pb-3 border-b border-[#2e2e2e]">
+                        <span class="text-xs tracking-wider text-[#d4a373] font-medium">LAYER I · 制度與現代性層面</span>
+                        <span class="text-xs px-2 py-0.5 rounded bg-[#262626] text-[#f5f5f5]">法理國籍</span>
+                    </div>
+                    <h3 class="font-serif-tc text-xl md:text-2xl font-bold text-[#f5f5f5] mb-4">
+                        大日本帝國臣民
+                    </h3>
+                    <ul class="space-y-3 text-sm text-[#a3a3a3] leading-relaxed">
+                        <li class="flex items-start">
+                            <span class="text-[#d4a373] mr-2.5">▪</span>
+                            <span><strong class="text-[#f5f5f5] font-medium">肯定現代化成果：</strong>認同日本引入的現代法治、衛生醫療、教育制度與基礎建設。</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-[#d4a373] mr-2.5">▪</span>
+                            <span><strong class="text-[#f5f5f5] font-medium">憲政權利意識：</strong>既然在國際法與戶籍上是日本國民，便主張應享有《大日本帝國憲法》保障的平等參政權。</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-[#d4a373] mr-2.5">▪</span>
+                            <span><strong class="text-[#f5f5f5] font-medium">策略運用：</strong>以帝國合法體制為武器，在法律框架內要求廢除殖民地差別待遇。</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 右欄：文化與本土主體 -->
+                <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-6 md:p-8">
+                    <div class="flex items-center justify-between mb-4 pb-3 border-b border-[#2e2e2e]">
+                        <span class="text-xs tracking-wider text-[#d4a373] font-medium">LAYER II · 文化與本土主體層面</span>
+                        <span class="text-xs px-2 py-0.5 rounded bg-[#262626] text-[#f5f5f5]">族群與故鄉</span>
+                    </div>
+                    <h3 class="font-serif-tc text-xl md:text-2xl font-bold text-[#f5f5f5] mb-4">
+                        臺灣人（本土主體）
+                    </h3>
+                    <ul class="space-y-3 text-sm text-[#a3a3a3] leading-relaxed">
+                        <li class="flex items-start">
+                            <span class="text-[#d4a373] mr-2.5">▪</span>
+                            <span><strong class="text-[#f5f5f5] font-medium">被支配者的自覺：</strong>在日常歧視與經濟剝削中，深刻體認到自己與日本內地人的本質差異。</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-[#d4a373] mr-2.5">▪</span>
+                            <span><strong class="text-[#f5f5f5] font-medium">文化與歷史記憶：</strong>維護漢文傳統、臺灣鄉土文化與歷史記憶，抗拒同化政策下的文化消滅。</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-[#d4a373] mr-2.5">▪</span>
+                            <span><strong class="text-[#f5f5f5] font-medium">主體性宣言：</strong>凝聚出「臺灣是臺灣人的臺灣」的集體意識，主張臺灣事務應由臺灣人自主決定。</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 投影片 4：真實事件（一） -->
+        <section class="slide flex-col justify-center w-full h-full slide-scroll overflow-y-auto" data-slide="4">
+            <div class="mb-6 md:mb-8">
+                <span class="text-xs tracking-widest text-[#d4a373] uppercase">03 / HISTORICAL EVENT I</span>
+                <h2 class="font-serif-tc text-2xl sm:text-3xl md:text-4xl font-bold mt-1">臺灣議會設置請願運動（1921–1934）</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <!-- 左側數據摘要 -->
+                <div class="lg:col-span-4 bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs text-[#a3a3a3] mb-1">運動時間跨度</div>
+                        <div class="font-serif-tc text-3xl font-bold text-[#d4a373] mb-6">歷時 14 年</div>
+
+                        <div class="text-xs text-[#a3a3a3] mb-1">向日本帝國議會請願次數</div>
+                        <div class="font-serif-tc text-3xl font-bold text-[#f5f5f5] mb-6">共計 15 次</div>
+
+                        <div class="text-xs text-[#a3a3a3] mb-1">核心領銜人物</div>
+                        <div class="text-base font-medium text-[#f5f5f5]">林獻堂、蔣渭水、蔡培火等</div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-[#2e2e2e] text-xs text-[#a3a3a3] leading-relaxed">
+                        1921年1月30日，林獻堂等178人向日本第44回帝國議會提出第一次請願書，正式揭開序幕。
+                    </div>
+                </div>
+
+                <!-- 右側事件解析 -->
+                <div class="lg:col-span-8 bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-6 md:p-8 flex flex-col justify-between space-y-5">
+                    <div>
+                        <h3 class="text-lg font-medium text-[#f5f5f5] mb-2">訴求內容：設立民選「臺灣議會」</h3>
+                        <p class="text-sm text-[#a3a3a3] leading-relaxed">
+                            要求廢除臺灣總督的專制立法權，在臺灣設立由住民普選產生的「臺灣議會」，賦予其對臺灣特別法律及臺灣總督府預算的議決權，落實地方自治。
+                        </p>
+                    </div>
+
+                    <div class="border-t border-[#2e2e2e] pt-5">
+                        <h3 class="text-lg font-medium text-[#d4a373] mb-2">雙層認同的經典體現：體制內的合法抗爭</h3>
+                        <p class="text-sm text-[#a3a3a3] leading-relaxed">
+                            運動者並未主張武裝推翻日本政府，而是在<strong class="text-[#f5f5f5] font-normal">承認日本主權與憲政體制</strong>的前提下，依據《大日本帝國憲法》第30條賦予臣民的「請願權」合法行事。他們既運用了「帝國臣民」的法律身分，又堅守了「為臺灣人爭取自治權」的本土立場。
+                        </p>
+                    </div>
+
+                    <div class="border-t border-[#2e2e2e] pt-4 flex flex-wrap justify-between text-xs text-[#a3a3a3] gap-2">
+                        <span>官方回應：1923年總督府發動「治警事件」逮捕請願運動成員</span>
+                        <span>終止時間：1934年9月宣告停止請願</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 投影片 5：真實事件（二） -->
+        <section class="slide flex-col justify-center w-full h-full slide-scroll overflow-y-auto" data-slide="5">
+            <div class="mb-6 md:mb-8">
+                <span class="text-xs tracking-widest text-[#d4a373] uppercase">04 / HISTORICAL EVENT II</span>
+                <h2 class="font-serif-tc text-2xl sm:text-3xl md:text-4xl font-bold mt-1">臺灣文化協會與《臺灣民報》</h2>
+                <p class="text-sm text-[#a3a3a3] mt-2">在帝國邊陲建立屬於臺灣人的啟蒙運動與公共領域</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- 臺灣文化協會 -->
+                <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-6 md:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs font-mono text-[#d4a373] mb-2">1921.10.17 成立於臺北靜修女校</div>
+                        <h3 class="font-serif-tc text-2xl font-bold text-[#f5f5f5] mb-4">臺灣文化協會</h3>
+                        <p class="text-sm text-[#a3a3a3] leading-relaxed mb-4">
+                            由蔣渭水奔走籌組，推舉林獻堂為總理，旨在「助長臺灣文化之發達」。知識分子認為，要對抗殖民不公，必須先破除封建迷信與愚民政策，提升臺灣人的現代知識水準。
+                        </p>
+                        <ul class="space-y-2 text-sm text-[#a3a3a3]">
+                            <li>• <strong class="text-[#f5f5f5] font-normal">文化演講會：</strong>全臺巡迴演講數百場，普及衛生、法律、世界局勢知識。</li>
+                            <li>• <strong class="text-[#f5f5f5] font-normal">夏季學校：</strong>1924年起於霧峰林家萊園舉辦，系統性教授現代科學與人文課程。</li>
+                            <li>• <strong class="text-[#f5f5f5] font-normal">讀報社與美臺團：</strong>在各地設立讀報社，並以電影巡迴放映進行社會教育。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 《臺灣民報》 -->
+                <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-6 md:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs font-mono text-[#d4a373] mb-2">1923.04.15 創刊於東京</div>
+                        <h3 class="font-serif-tc text-2xl font-bold text-[#f5f5f5] mb-4">《臺灣民報》：臺灣人唯一的言論機關</h3>
+                        <p class="text-sm text-[#a3a3a3] leading-relaxed mb-4">
+                            由於總督府嚴格控管島內出版，知識分子先在言論較寬鬆的東京創刊，1927年才獲准遷回臺灣發行（後改組為《臺灣新民報》）。
+                        </p>
+                        <ul class="space-y-2 text-sm text-[#a3a3a3]">
+                            <li>• <strong class="text-[#f5f5f5] font-normal">白話文運動：</strong>提倡以平易近人的白話文寫作，打破傳統文言文門檻，讓大眾能閱讀新知。</li>
+                            <li>• <strong class="text-[#f5f5f5] font-normal">雙語並行策略：</strong>前期以漢文為主（連結文化根源），後期增設日文版（使新世代青年與日本內地開明人士也能閱讀）。</li>
+                            <li>• <strong class="text-[#f5f5f5] font-normal">監督殖民施政：</strong>勇敢揭露警察濫權與總督府不公政策，凝聚全島共同體意識。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 投影片 6：人物光譜 -->
+        <section class="slide flex-col justify-center w-full h-full slide-scroll overflow-y-auto" data-slide="6">
+            <div class="mb-6 md:mb-8">
+                <span class="text-xs tracking-widest text-[#d4a373] uppercase">05 / SPECTRUM OF INTELLECTUALS</span>
+                <h2 class="font-serif-tc text-2xl sm:text-3xl md:text-4xl font-bold mt-1">人物光譜：雙層認同下的不同實踐</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- 林獻堂 -->
+                <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-baseline mb-2">
+                            <h3 class="font-serif-tc text-xl font-bold text-[#f5f5f5]">林獻堂</h3>
+                            <span class="text-xs text-[#d4a373]">1881–1956</span>
+                        </div>
+                        <div class="text-xs text-[#a3a3a3] pb-3 mb-4 border-b border-[#2e2e2e]">
+                            霧峰林家仕紳｜溫和憲政派領袖
+                        </div>
+                        <p class="text-sm text-[#a3a3a3] leading-relaxed mb-3">
+                            出身傳統世家，漢學造詣深厚。他一生堅持不說日語、不穿和服（穿著長袍馬褂或西裝），在生活文化上嚴守「臺灣人／漢人」的本位。
+                        </p>
+                        <p class="text-sm text-[#a3a3a3] leading-relaxed">
+                            然而在政治上，他受梁啟超啟發，放棄武力抗日，轉而積極帶領臺灣青年赴日留學，並主導長達14年的體制內議會請願運動。
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-[#2e2e2e] text-xs text-[#f5f5f5]">
+                        認同特徵：文化守舊本位 ＋ 政治現代憲政
+                    </div>
+                </div>
+
+                <!-- 蔣渭水 -->
+                <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-baseline mb-2">
+                            <h3 class="font-serif-tc text-xl font-bold text-[#f5f5f5]">蔣渭水</h3>
+                            <span class="text-xs text-[#d4a373]">1890–1931</span>
+                        </div>
+                        <div class="text-xs text-[#a3a3a3] pb-3 mb-4 border-b border-[#2e2e2e]">
+                            現代醫師｜社會運動組織者
+                        </div>
+                        <p class="text-sm text-[#a3a3a3] leading-relaxed mb-3">
+                            畢業於臺灣總督府醫學校，受過完整現代醫學訓練。1921年發表著名的《臨床講義》，以醫師診斷病患的現代科學格式，診斷臺灣患有「知識營養不良症」。
+                        </p>
+                        <p class="text-sm text-[#a3a3a3] leading-relaxed">
+                            他積極運用現代組織動員力，創辦文化協會與臺灣民眾黨，喊出「同胞須團結，團結真有力」，致力於破除迷信與爭取民權。
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-[#2e2e2e] text-xs text-[#f5f5f5]">
+                        認同特徵：現代科學啟蒙 ＋ 臺灣主體動員
+                    </div>
+                </div>
+
+                <!-- 楊逵 -->
+                <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-baseline mb-2">
+                            <h3 class="font-serif-tc text-xl font-bold text-[#f5f5f5]">楊逵</h3>
+                            <span class="text-xs text-[#d4a373]">1906–1985</span>
+                        </div>
+                        <div class="text-xs text-[#a3a3a3] pb-3 mb-4 border-b border-[#2e2e2e]">
+                            留日左翼作家｜農民運動參與者
+                        </div>
+                        <p class="text-sm text-[#a3a3a3] leading-relaxed mb-3">
+                            留學日本期間親身體驗底層苦工生活，精通日文寫作。1934年以日文小說《送報伕》入選東京《文學評論》第二獎，成為首位躍上日本中央文壇的臺灣作家。
+                        </p>
+                        <p class="text-sm text-[#a3a3a3] leading-relaxed">
+                            作品既深刻揭露日本製糖會社對臺灣農民的剝削，也描寫日本進步知識分子與勞工對臺灣人的同情，展現超越單一民族對立的階級連帶意識。
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-[#2e2e2e] text-xs text-[#f5f5f5]">
+                        認同特徵：臺灣底層關懷 ＋ 跨界無產階級連帶
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 投影片 7：歷史轉折與結語 -->
+        <section class="slide flex-col justify-center w-full h-full slide-scroll overflow-y-auto" data-slide="7">
+            <div class="mb-6 md:mb-8">
+                <span class="text-xs tracking-widest text-[#d4a373] uppercase">06 / HISTORICAL TURNING POINT & CONCLUSION</span>
+                <h2 class="font-serif-tc text-2xl sm:text-3xl md:text-4xl font-bold mt-1">歷史轉折與結語：1937年皇民化運動</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- 上半部：1937年轉折 -->
+                <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-6 md:p-8">
+                    <div class="text-xs font-mono text-[#d4a373] mb-2">1937.07 蘆溝橋事變爆發｜戰時體制全面啟動</div>
+                    <h3 class="text-xl font-medium text-[#f5f5f5] mb-3">「雙層認同」空間的被迫壓縮</h3>
+                    <p class="text-sm text-[#a3a3a3] leading-relaxed mb-4">
+                        隨著中日戰爭全面爆發，臺灣總督府為將臺灣打造為南進基地，強力推行<strong class="text-[#f5f5f5] font-normal">「皇民化運動」</strong>，試圖徹底抹除「臺灣人」的本土認同，強迫人民接受單一的「忠良皇民」身分：
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                        <div class="bg-[#121212] border border-[#2e2e2e] rounded p-3.5">
+                            <div class="text-xs text-[#d4a373] font-medium mb-1">語言與媒體禁制</div>
+                            <div class="text-xs text-[#a3a3a3]">1937年4月廢除報紙漢文欄，推行「國語（日語）家庭」制度。</div>
+                        </div>
+                        <div class="bg-[#121212] border border-[#2e2e2e] rounded p-3.5">
+                            <div class="text-xs text-[#d4a373] font-medium mb-1">改姓名與信仰改造</div>
+                            <div class="text-xs text-[#a3a3a3]">鼓勵改用日式姓名，推行「寺廟整理」並要求供奉日本神宮大麻。</div>
+                        </div>
+                        <div class="bg-[#121212] border border-[#2e2e2e] rounded p-3.5">
+                            <div class="text-xs text-[#d4a373] font-medium mb-1">政治結社全面解散</div>
+                            <div class="text-xs text-[#a3a3a3]">1920年代建立的政治與文化社團全數被迫解散或轉向，合法抗爭空間歸零。</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 下半部：歷史遺產結語 -->
+                <div class="border-l-2 border-[#d4a373] pl-6 py-2">
+                    <h3 class="font-serif-tc text-lg md:text-xl font-bold text-[#f5f5f5] mb-2">
+                        結語：雙層認同的歷史遺產
+                    </h3>
+                    <p class="text-sm text-[#a3a3a3] leading-relaxed">
+                        儘管1920年代知識分子試圖在帝國體制內尋求「現代日本國民」與「自主臺灣人」共存的道路，最終受挫於日本軍國主義的戰時同化政策；然而，他們在這一時期透過文化啟蒙、報刊言論與議會請願所鍛造出的<strong class="text-[#f5f5f5] font-normal">公民意識、法治觀念與「臺灣主體性」</strong>，已深深植入臺灣社會，成為戰後臺灣追求民主化與本土認同的重要歷史養分。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 底部極簡控制列與進度條 -->
+    <footer class="w-full shrink-0 bg-[#121212] border-t border-[#2e2e2e]">
+        <!-- 極簡進度條 -->
+        <div class="w-full h-[2px] bg-[#2e2e2e]">
+            <div id="progress-bar" class="h-full bg-[#d4a373] transition-all duration-300" style="width: 14.28%;"></div>
+        </div>
+
+        <div class="px-6 md:px-12 py-3.5 flex justify-between items-center">
+            <!-- 投影片圓點指示器（可點擊跳轉） -->
+            <div id="slide-dots" class="flex items-center space-x-2">
+                <!-- 由 JS 動態生成 7 個指示點 -->
+            </div>
+
+            <!-- 上一頁 / 下一頁按鈕 -->
+            <div class="flex items-center space-x-3">
+                <button id="prev-btn" type="button" class="px-4 py-1.5 text-xs tracking-wider rounded border border-[#2e2e2e] bg-[#1a1a1a] text-[#f5f5f5] hover:border-[#d4a373] disabled:opacity-30 disabled:hover:border-[#2e2e2e] transition-colors cursor-pointer">
+                    ← 上一頁
+                </button>
+                <button id="next-btn" type="button" class="px-4 py-1.5 text-xs tracking-wider rounded border border-[#2e2e2e] bg-[#1a1a1a] text-[#f5f5f5] hover:border-[#d4a373] disabled:opacity-30 disabled:hover:border-[#2e2e2e] transition-colors cursor-pointer">
+                    下一頁 →
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /**
+         * 簡報控制邏輯
+         * 支援：滑鼠按鈕點擊、進度指示點點擊、鍵盤左右方向鍵、空白鍵、觸控左右滑動
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = Array.from(document.querySelectorAll('.slide'));
+            const totalSlides = slides.length;
+            let currentSlideIndex = 0;
+
+            const counterEl = document.getElementById('slide-counter');
+            const progressBarEl = document.getElementById('progress-bar');
+            const dotsContainer = document.getElementById('slide-dots');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+
+            // 初始化底部投影片指示點
+            slides.forEach((_, idx) => {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.ariaLabel = `跳至第 ${idx + 1} 頁`;
+                dot.className = 'h-1.5 rounded-full transition-all duration-200 cursor-pointer ' +
+                    (idx === 0 ? 'w-6 bg-[#d4a373]' : 'w-1.5 bg-[#2e2e2e] hover:bg-[#a3a3a3]');
+                dot.addEventListener('click', () => goToSlide(idx));
+                dotsContainer.appendChild(dot);
+            });
+
+            const dots = Array.from(dotsContainer.children);
+
+            // 更新畫面狀態函式
+            function updatePresentation() {
+                slides.forEach((slide, idx) => {
+                    if (idx === currentSlideIndex) {
+                        slide.classList.add('active');
+                        slide.scrollTop = 0; // 切換時重置滾動位置
+                    } else {
+                        slide.classList.remove('active');
+                    }
+                });
+
+                // 更新頁碼顯示 (01 / 07)
+                const currentNum = String(currentSlideIndex + 1).padStart(2, '0');
+                const totalNum = String(totalSlides).padStart(2, '0');
+                counterEl.textContent = `${currentNum} / ${totalNum}`;
+
+                // 更新進度條寬度
+                const progressPercent = ((currentSlideIndex + 1) / totalSlides) * 100;
+                progressBarEl.style.width = `${progressPercent}%`;
+
+                // 更新指示點樣式
+                dots.forEach((dot, idx) => {
+                    if (idx === currentSlideIndex) {
+                        dot.className = 'h-1.5 w-6 rounded-full bg-[#d4a373] transition-all duration-200 cursor-pointer';
+                    } else {
+                        dot.className = 'h-1.5 w-1.5 rounded-full bg-[#2e2e2e] hover:bg-[#a3a3a3] transition-all duration-200 cursor-pointer';
+                    }
+                });
+
+                // 更新按鈕可用狀態
+                prevBtn.disabled = currentSlideIndex === 0;
+                nextBtn.disabled = currentSlideIndex === totalSlides - 1;
+            }
+
+            function goToSlide(index) {
+                if (index >= 0 && index < totalSlides) {
+                    currentSlideIndex = index;
+                    updatePresentation();
+                }
+            }
+
+            function nextSlide() {
+                if (currentSlideIndex < totalSlides - 1) {
+                    goToSlide(currentSlideIndex + 1);
+                }
+            }
+
+            function prevSlide() {
+                if (currentSlideIndex > 0) {
+                    goToSlide(currentSlideIndex - 1);
+                }
+            }
+
+            // 按鈕事件監聽
+            prevBtn.addEventListener('click', prevSlide);
+            nextBtn.addEventListener('click', nextSlide);
+
+            // 鍵盤左右鍵與空白鍵切換監聽
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+                    e.preventDefault();
+                    nextSlide();
+                } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                    e.preventDefault();
+                    prevSlide();
+                } else if (e.key === 'Home') {
+                    e.preventDefault();
+                    goToSlide(0);
+                } else if (e.key === 'End') {
+                    e.preventDefault();
+                    goToSlide(totalSlides - 1);
+                }
+            });
+
+            // 行動裝置左右滑動手勢支援
+            let touchStartX = 0;
+            let touchEndX = 0;
+
+            document.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            document.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                const swipeThreshold = 50;
+                if (touchStartX - touchEndX > swipeThreshold) {
+                    nextSlide();
+                } else if (touchEndX - touchStartX > swipeThreshold) {
+                    prevSlide();
+                }
+            }, { passive: true });
+
+            // 初始化首次渲染狀態
+            updatePresentation();
+        });
+    </script>
+</body>
+</html>
